@@ -110,7 +110,7 @@ compose() {
     docker compose --project-directory "$PROJECT_DIR" "$@"
 }
 
-PORT="$(read_env STEMDECK_PORT 8000)"
+PORT="$(read_env STEMDECK_PORT 8743)"
 URL="http://localhost:${PORT}"
 
 usage() {

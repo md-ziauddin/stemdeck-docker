@@ -16,14 +16,14 @@ services:
         "--host",
         "${STEMDECK_BIND_HOST:-127.0.0.1}",
         "--port",
-        "${STEMDECK_PORT:-8000}",
+        "${STEMDECK_PORT:-8743}",
         "--timeout-graceful-shutdown",
         "5",
       ]
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      - STEMDECK_PORT=${STEMDECK_PORT:-8000}
+      - STEMDECK_PORT=${STEMDECK_PORT:-8743}
       - STEMDECK_PERSIST_LIBRARY=${STEMDECK_PERSIST_LIBRARY:-1}
       - STEMDECK_DATA_DIR=/cache/data
       - STEMDECK_JOBS_DIR=/app/jobs
@@ -51,7 +51,7 @@ services:
           "CMD",
           "python",
           "-c",
-          "import os, urllib.request; port = os.environ.get('STEMDECK_PORT', '8000'); urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health', timeout=5)",
+          "import os, urllib.request; port = os.environ.get('STEMDECK_PORT', '8743'); urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health', timeout=5)",
         ]
       interval: 30s
       timeout: 10s

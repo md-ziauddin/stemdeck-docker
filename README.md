@@ -9,7 +9,7 @@ Using the official `ghcr.io/stemdeckapp/stemdeck` image (tested with `0.23.2`), 
 - Python 3.12 virtual environment with CUDA-enabled PyTorch (`torch 2.6.0+cu124`)
 - FFmpeg (`7.1.6`, built with Chromaprint) and `ffprobe`
 - Deno (`2.9.6`, used by `yt-dlp` when online sources are enabled)
-- StemDeck web UI & API on `http://localhost:8000`
+- StemDeck web UI & API on `http://localhost:8743`
 
 Nothing related to StemDeck, Python, PyTorch, FFmpeg, or WebKitGTK needs to be installed on your host.
 
@@ -47,7 +47,7 @@ Nothing related to StemDeck, Python, PyTorch, FFmpeg, or WebKitGTK needs to be i
    docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d
    ```
 
-4. Open **http://localhost:8000** in your browser.
+4. Open **http://localhost:8743** in your browser.
 
 ## Terminal Command (`install.sh`)
 
@@ -89,10 +89,10 @@ StemDeck's server mode enforces a **secure-origin check** because browser pitch-
 
 Running with `network_mode: host` and binding uvicorn to `127.0.0.1:${STEMDECK_PORT}`:
 
-- Keeps the client address as `127.0.0.1` so `http://localhost:8000` works out of the box with no TLS warnings.
+- Keeps the client address as `127.0.0.1` so `http://localhost:8743` works out of the box with no TLS warnings.
 - Prevents exposing StemDeck's unauthenticated API on your LAN.
 
-> **macOS / Windows / remote LAN access:** `network_mode: host` is Linux-specific. For remote access or Docker Desktop, use bridge networking (`ports: ["8000:8000"]`) behind a TLS-terminating reverse proxy (e.g., Caddy, Traefik, Nginx Proxy Manager, or `tailscale serve`) forwarding `X-Forwarded-Proto: https`.
+> **macOS / Windows / remote LAN access:** `network_mode: host` is Linux-specific. For remote access or Docker Desktop, use bridge networking (`ports: ["8743:8000"]`) behind a TLS-terminating reverse proxy (e.g., Caddy, Traefik, Nginx Proxy Manager, or `tailscale serve`) forwarding `X-Forwarded-Proto: https`.
 
 ## Persistent Data Layout
 
@@ -113,7 +113,7 @@ Check container health, GPU access, and API status:
 ```bash
 docker compose ps
 docker exec stemdeck python -c "import torch; print(torch.__version__, 'cuda:', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')"
-curl -s http://localhost:8000/api/health
+curl -s http://localhost:8743/api/health
 ```
 
 ## Updating
