@@ -49,6 +49,40 @@ Nothing related to StemDeck, Python, PyTorch, FFmpeg, or WebKitGTK needs to be i
 
 4. Open **http://localhost:8000** in your browser.
 
+## Terminal Command (`install.sh`)
+
+To start and stop the container from any directory without remembering the project path, run:
+
+```bash
+./install.sh
+```
+
+For CPU-only hosts:
+
+```bash
+./install.sh --cpu
+```
+
+This creates `.env` (if missing, with your `PUID`/`PGID`), ensures `./jobs` and `./cache` exist, and installs a small `stemdeck` wrapper into `~/.local/bin/stemdeck` (override with `--bin-dir DIR`). No `sudo` is required.
+
+```bash
+stemdeck start     # Start container in background and wait until healthy
+stemdeck stop      # Stop container (keeps container and data)
+stemdeck restart   # Restart container
+stemdeck status    # Show container status, health, and URL
+stemdeck logs      # Follow logs (accepts extra docker compose logs flags)
+stemdeck update    # Pull latest image and recreate container
+stemdeck down      # Stop and remove container and network (keeps data)
+stemdeck open      # Open http://localhost:<port> in your browser
+stemdeck url       # Print the local URL
+```
+
+To remove the CLI wrapper later (without touching Docker data or `.env`):
+
+```bash
+./install.sh --uninstall
+```
+
 ## Why `network_mode: host` + `127.0.0.1`?
 
 StemDeck's server mode enforces a **secure-origin check** because browser pitch-shifting requires a secure context (`https://` or `localhost`). Under Docker bridge networking, requests from the host arrive from the bridge gateway IP (e.g., `172.18.0.1`) instead of `127.0.0.1`, which triggers an HTTP 403 asking for HTTPS.
