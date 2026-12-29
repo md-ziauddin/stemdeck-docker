@@ -1,0 +1,10 @@
+# Override for hosts without an NVIDIA GPU / NVIDIA Container Toolkit.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d
+services:
+  stemdeck:
+    environment:
+      - STEMDECK_DEMUCS_DEVICE=cpu
+    deploy:
+      resources:
+        reservations:
+          devices: !reset []

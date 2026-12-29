@@ -1,0 +1,12 @@
+# Local environment overrides
+.env
+
+# Runtime data (stems, registry, downloaded audio, exports)
+jobs/
+
+# Cached model weights and runtime caches
+cache/
+
+# Local logs and temporary files
+*.log
+.DS_Store
